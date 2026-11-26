@@ -1,8 +1,3 @@
----
-description: Unity Editor 상시 오픈 전제 — AI 에이전트는 CLI batchmode 대신 Unity Skills / MCP 사용
-alwaysApply: true
----
-
 # Unity Editor Agent Workflow
 
 ## 전제
@@ -58,7 +53,7 @@ Editor가 열려 있는 그 프로젝트가 아닌 별도 Unity 프로젝트는 
 - `-executeMethod` / CLI batchmode 전용 진입점만 두지 않는다. Editor 안에서 호출 가능한 `public static`을 둔다.
 - **사용자가 자주 쓰는 도구**: 활성 `[MenuItem("Tools/...")]` 유지.
 - **Agent가 가끔 쓰는 일회성/재생성 도구**: MenuItem validate가 `false`를 반환해 **메뉴 비활성**. 호출은 `execute_code` + `Type.Method()`.
-- 상세: `.cursor/rules/unity-agent-editor-tools.mdc`, 스킬 `project-workflows/agent-editor-tools`.
+- 상세: `.claude/rules/unity-agent-editor-tools.md`, 스킬 `agent-editor-tools`.
 
 ## Unity Skills `*_batch` 와의 구분
 

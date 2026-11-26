@@ -262,18 +262,18 @@ https://github.com/cyKim0115/cyKimScroller.git?path=/Packages/com.cykim.scroller
 3. 필요 패키지를 위에 맞게 추가
 4. Unity에서 컴파일 확인
 
-## 🤖 Cursor Rules / Skills
+## 🤖 Agent Rules / Skills
 
-Agent용 프로젝트 규칙·스킬은 `.cursor/`에 있습니다 (게임 도메인·Blender 전용 자산은 제외). Claude Code는 루트 `CLAUDE.md`가 이 룰들을 불러오고 스킬 위치를 안내합니다.
+Agent용 프로젝트 규칙·스킬은 `.claude/`에 있습니다 (게임 도메인·Blender 전용 자산은 제외). Claude Code가 룰을 자동으로 읽고, 루트 `CLAUDE.md`가 스킬 위치를 안내합니다.
 
 | 경로 | 내용 |
 |------|------|
-| `.cursor/rules/` | `.meta` 생성·삭제 금지, Editor batchmode 금지·자동화 함정, Agent 전용 MenuItem·MCP 함정, 한국어 커밋, C# 컨벤션, 라이브러리 개요 |
-| `.cursor/skills/project-workflows/` | 한국어 커밋, 에디터 도구 문서, Agent 전용 Editor 도구, Unity Recorder(영상·시퀀스·정지컷), 파티클 이펙트 컨트롤러, 소스 프로젝트 `최신화` sync |
+| `.claude/rules/` | `.meta` 생성·삭제 금지, Editor batchmode 금지·자동화 함정, Agent 전용 MenuItem·MCP 함정, 한국어 커밋 영역 라벨, C# 컨벤션, 라이브러리 개요 |
+| `.claude/skills/` | 에디터 도구 문서, Agent 전용 Editor 도구, Unity Recorder(영상·시퀀스·정지컷), 파티클 이펙트 컨트롤러, 소스 프로젝트 `최신화` sync |
 
 다른 Unity 프로젝트 → 이 라이브러리 동기화는 채팅에서 `최신화`만 입력하면 됩니다.  
 경로 설정: 루트 `.env` (템플릿 `.env.example`). 정책:  
-`.cursor/skills/project-workflows/sync-from-source/sync-manifest.md`
+`.claude/skills/sync-from-source/sync-manifest.md`
 
 ## 📄 라이선스
 

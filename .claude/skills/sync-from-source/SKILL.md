@@ -1,9 +1,9 @@
 ---
 name: sync-from-source
 description: >-
-  Sync reusable Unity utils, Cursor rules, and skills from a configured source
+  Sync reusable Unity utils, agent rules, and skills from a configured source
   Unity project into this util library. Use when the user says 최신화, sync,
-  동기화, or asks to update CyKimExtension / .cursor assets from another project.
+  동기화, or asks to update CyKimExtension / .claude assets from another project.
 ---
 
 # Sync From Source
@@ -19,12 +19,12 @@ Configured **source** project에서 **범용** 유틸·룰·스킬만 이 저장
 |----------|---------|
 | `SYNC_SOURCE_ROOT` | Absolute path to source Unity project root |
 | `SYNC_SOURCE_SCRIPTS_REL` | Relative path to util scripts folder under source |
-| `SYNC_SOURCE_AGENT_REL` | Relative path to the source's canonical rules/skills folder (default `.claude`; the source's `.cursor` is generated from it) |
+| `SYNC_SOURCE_AGENT_REL` | Relative path to the source's canonical rules/skills folder (default `.claude`) |
 | `SYNC_SOURCE_EXTRA_DRAWER_REL` | Optional extra path for dictionary drawer |
 
 3. If `SYNC_SOURCE_ROOT` or `SYNC_SOURCE_SCRIPTS_REL` is empty → **stop** and ask the user to fill `.env`.
 4. Confirm `SYNC_SOURCE_ROOT` exists on disk before diffing.
-5. Destination is always **this workspace** (`Assets/CyKimExtension/`, `.cursor/`).
+5. Destination is always **this workspace** (`Assets/CyKimExtension/`, `.claude/rules/`, `.claude/skills/`).
 
 ## Before starting
 

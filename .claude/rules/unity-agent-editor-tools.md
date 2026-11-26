@@ -1,35 +1,12 @@
----
-description: Agent 전용 Unity Editor 도구 — MenuItem 비활성 + static 진입점 호출
-alwaysApply: true
----
+# Unity Agent Editor Tools — MyUtil
 
-# Unity Agent Editor Tools
+Agent 전용 Editor 도구 작성 규칙 일반(MenuItem validate `false`, `public static` 진입점, `execute_code`로 `Type.Method()` 호출)은 전역 `unity-agent-editor-tools` 룰을 따른다(Editor `.cs`를 읽을 때 붙는다). 이 파일은 이 저장소의 규약·도구·함정만 둔다.
 
-AI/에이전트가 가끔 쓰는 일회성·재생성 Editor 도구는 **메뉴에 노출하지 않는다**.  
-기능은 `public static` 메서드로 두고, Agent는 MCP `execute_code`로 직접 호출한다.
+## 메뉴 경로 규약
 
-## 작성 규칙
-
-1. `public static void DoSomething()` 진입점을 둔다.
-2. `[MenuItem("Tools/Agent/...")]` 은 남겨도 되지만, 반드시 **validate MenuItem이 `false`를 반환**해 비활성한다.
-3. validate 옆 주석: `Agent 전용 ... 사용자 Tools 메뉴에서는 비활성.`
-4. 사용자가 자주 쓰는 창/워크플로 도구는 활성 MenuItem을 `Tools/` 직하에 유지한다.
-5. Agent 전용 메뉴는 `Tools/Agent/{기존카테고리}/...` 아래에 모은다 (예: `Tools/Agent/Recorder`, `Tools/Agent/Webhook`).
-
-```csharp
-private const string MenuPath = "Tools/Agent/Feature/Agent Only Action";
-
-[MenuItem(MenuPath)]
-public static void Run() { /* ... */ }
-
-[MenuItem(MenuPath, true)]
-private static bool ValidateRun() => false; // Agent 전용
-```
-
-## Agent 실행 방법
-
-- ❌ 비활성 메뉴에 `execute_menu_item` 의존하지 않는다.
-- ✅ `TypeName.MethodName();` 처럼 **타입.메서드**를 MCP `execute_code`로 호출한다.
+- Agent 전용 메뉴는 `Tools/Agent/{기존카테고리}/...` 아래에 모은다 (예: `Tools/Agent/Recorder`, `Tools/Agent/Webhook`).
+- validate 옆 주석: `Agent 전용 ... 사용자 Tools 메뉴에서는 비활성.`
+- 사용자가 자주 쓰는 창/워크플로 도구는 활성 MenuItem을 `Tools/` 직하에 유지한다.
 
 ## 해당 도구 예
 
@@ -74,4 +51,4 @@ Unity 네이티브 모달(씬 리로드 대화상자 등)이 뜨면 에디터 �
 
 즉, Agent 전용은 `Tools/Agent/...`에 모아 비활성하고, 사용자 도구는 `Tools/` 직하에 활성으로 남긴다.
 
-상세 워크플로는 `project-workflows/agent-editor-tools` 스킬을 따른다.
+상세 워크플로는 `agent-editor-tools` 스킬을 따른다.

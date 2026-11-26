@@ -1,28 +1,28 @@
 ---
-description: MyUtil에 포함된 Cursor Agent 스킬·규칙 카탈로그
+description: MyUtil에 포함된 에이전트(Claude Code) 스킬·규칙 카탈로그
 icon: wand-magic-sparkles
 ---
 
-# Cursor 스킬 · 규칙
+# 에이전트 스킬 · 규칙
 
-이 저장소의 `.cursor/`에는 Cursor Agent가 따르는 **프로젝트 워크플로 스킬**과 **항상 적용 규칙**이 있습니다. 공개 문서에서는 무엇을 언제 쓰는지 설명하고, 에이전트 지시문 원문은 옮기지 않습니다.
+이 저장소의 `.claude/`에는 Claude Code 에이전트가 따르는 **프로젝트 워크플로 스킬**과 **항상 적용 규칙**이 있습니다. 공개 문서에서는 무엇을 언제 쓰는지 설명하고, 에이전트 지시문 원문은 옮기지 않습니다.
 
 {% hint style="info" %}
-스킬 원문 경로: `.cursor/skills/project-workflows/` · 규칙: `.cursor/rules/`
+스킬 원문 경로: `.claude/skills/` · 규칙: `.claude/rules/`
 {% endhint %}
 
 ## 스킬 한눈에
 
 | 스킬 | 언제 쓰나 | 트리거 예 |
 |------|-----------|-----------|
-| `korean-git-commit` | 커밋 메시지 작성 | 「커밋해줘」 |
+| `korean-git-commit` (전역 스킬) | 커밋 메시지 작성 | 「커밋해줘」 |
 | `editor-tool-doc-writing` | 에디터 도구 사용 가이드 MD 작성 | 새 Tools 창 문서화 |
 | `agent-editor-tools` | Agent 전용 Editor 도구 추가·호출 | 일회성 셋업/재생성 |
 | `unity-recorder` | Game View 영상·PNG 시퀀스·목표 해상도 정지컷 | 「녹화해줘」, 「1080×1920으로 한 장」 |
 | `sync-from-source` | 다른 Unity 프로젝트에서 범용 자산 동기화 | `최신화` |
 | `particle-effect-controller` | 멀티 이미터 FX 루트 컨트롤러 | 부모 Stop이 자식을 끄는지 |
 
-인덱스(라우팅만): `.cursor/skills/project-workflows/SKILL.md` — 개별 스킬로 분기합니다.
+요청별 스킬 안내는 루트 `CLAUDE.md`의 스킬 표에 있습니다.
 
 ## 스킬 상세
 
@@ -34,7 +34,7 @@ icon: wand-magic-sparkles
 - 영역: `유틸`, `에디터`, `UI`, `문서`, `패키지`, `룰`, `스킬` 등
 - 문장형 종결(`~한다`, `~합니다`) 금지 — 명사/동사구로 끝냄
 
-항상 적용 규칙과도 묶여 있습니다: `.cursor/rules/korean-git-commit.mdc`
+형식은 전역 `korean-git-commit` 룰·스킬이 정본이고, 이 저장소의 영역 라벨은 `.claude/rules/korean-git-commit-myutil.md`에 있습니다.
 
 ### editor-tool-doc-writing
 
@@ -95,12 +95,12 @@ Play Mode Game View를 MP4 / PNG 시퀀스로 녹화하고, 스크린샷 1장은
 
 | 규칙 파일 | 요지 |
 |-----------|------|
-| `myutil-overview.mdc` | 라이브러리 범위·작업 원칙 |
-| `unity-assets.mdc` | `.meta` 생성·수정·삭제 금지 |
-| `unity-editor-agent-workflow.mdc` | CLI `-batchmode` 금지, MCP/Skills 사용, 에디터 자동화 함정 |
-| `unity-agent-editor-tools.mdc` | Agent 전용 MenuItem 비활성 패턴, MCP 함정 |
-| `korean-git-commit.mdc` | 한국어 커밋 형식 |
-| `unity-csharp-conventions.mdc` | C# 코딩·성능 컨벤션 |
+| `myutil-overview.md` | 라이브러리 범위·작업 원칙 |
+| `unity-assets.md` | `.meta` 생성·수정·삭제 금지 |
+| `unity-editor-agent-workflow.md` | CLI `-batchmode` 금지, MCP/Skills 사용, 에디터 자동화 함정 |
+| `unity-agent-editor-tools.md` | Agent 전용 MenuItem 비활성 패턴, MCP 함정 |
+| `korean-git-commit-myutil.md` | 한국어 커밋 영역 라벨·예시 (형식은 전역 룰) |
+| `unity-csharp-conventions.md` | C# 코딩·성능 컨벤션 (`Assets/CyKimExtension/**/*.cs`를 다룰 때만) |
 
 ```mermaid
 flowchart TB
@@ -113,7 +113,7 @@ flowchart TB
     S2[sync-from-source]
     S3[recorder / agent-editor / editor-doc]
   end
-  always --> Agent[Cursor Agent]
+  always --> Agent[Claude Code]
   ondemand --> Agent
 ```
 

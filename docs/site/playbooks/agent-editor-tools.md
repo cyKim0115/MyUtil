@@ -59,6 +59,6 @@ Unity 네이티브 모달(씬 리로드 대화상자 등)이 메인 스레드를
 
 원문 경로(에이전트용, 복붙하지 않음):
 
-- `.cursor/skills/project-workflows/agent-editor-tools/`
-- `.cursor/rules/unity-agent-editor-tools.mdc`
-- `.cursor/rules/unity-editor-agent-workflow.mdc`
+- `.claude/skills/agent-editor-tools/`
+- `.claude/rules/unity-agent-editor-tools.md`
+- `.claude/rules/unity-editor-agent-workflow.md`

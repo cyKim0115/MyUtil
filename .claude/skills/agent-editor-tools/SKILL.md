@@ -46,7 +46,7 @@ SomeSetupTool.Run();
 AgentEditorDialogGuard.PrepareSave(); // dirty 씬/프리팹 저장 후 Stage 닫기
 ```
 
-MCP 호출이 전부 타임아웃이면 네이티브 모달이 메인 스레드를 막은 것일 수 있다. `python Assets/CyKimExtension/Editor/Agent/Tools~/unity-modal.py`로 확인하고, 씬 리로드 모달은 `--reload`(비콘 `AgentSceneDirtyBeacon` 기준 열린 씬이 모두 저장 상태일 때만 누름). 종료 코드 2면 사용자에게 묻고, Ignore는 누르지 않는다. 상세는 `.cursor/rules/unity-agent-editor-tools.mdc`.
+MCP 호출이 전부 타임아웃이면 네이티브 모달이 메인 스레드를 막은 것일 수 있다. `python Assets/CyKimExtension/Editor/Agent/Tools~/unity-modal.py`로 확인하고, 씬 리로드 모달은 `--reload`(비콘 `AgentSceneDirtyBeacon` 기준 열린 씬이 모두 저장 상태일 때만 누름). 종료 코드 2면 사용자에게 묻고, Ignore는 누르지 않는다. 상세는 `.claude/rules/unity-agent-editor-tools.md`.
 
 ## 셋업 잔여·멱등
 
@@ -70,7 +70,7 @@ MCP 호출이 전부 타임아웃이면 네이티브 모달이 메인 스레드�
 2. validate `return false` 로 메뉴 비활성인가
 3. Agent 호출 경로가 `execute_code` + 타입.메서드인가
 4. 메뉴 경로가 `Tools/Agent/...` 인가 (사용자 도구면 `Tools/` 직하)
-5. `.cursor/rules/unity-agent-editor-tools.mdc` 와 모순되지 않는가
+5. `.claude/rules/unity-agent-editor-tools.md`·전역 `unity-agent-editor-tools` 룰과 모순되지 않는가
 6. 복사 잔여(스프라이트 GUID·`m_MethodName`·비활성 오브젝트)를 셋업이 정리하는가
 7. 두 번 실행해도 오브젝트·이벤트가 늘지 않는가
 8. private `UnityEvent`는 `SerializedObject`의 `m_PersistentCalls`인가. `TryGetComponent`인가

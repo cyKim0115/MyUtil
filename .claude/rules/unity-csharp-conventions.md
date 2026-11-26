@@ -1,7 +1,6 @@
 ---
-description: Unity C# 네이밍·직렬화·비동기·연출 컨벤션 (CyKimExtension)
-globs: Assets/CyKimExtension/**/*.cs
-alwaysApply: false
+paths:
+  - Assets/CyKimExtension/**/*.cs
 ---
 
 # Unity C# Conventions

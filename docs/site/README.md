@@ -8,7 +8,7 @@ icon: house
 Unity 개발에서 반복되는 유틸리티, Inspector Attribute, 에디터 도구를 한곳에 모은 **개인용 라이브러리**입니다. 게임 도메인 로직이 아니라, 여러 프로젝트에 옮길 수 있는 범용 자산만 담습니다.
 
 {% hint style="info" %}
-코드 본체는 `Assets/CyKimExtension/` 입니다. Cursor Agent용 규칙·스킬은 `.cursor/`에 있으며, 공개 문서에서는 개념만 설명하고 프롬프트 원문은 옮기지 않습니다.
+코드 본체는 `Assets/CyKimExtension/` 입니다. 에이전트용 규칙·스킬은 `.claude/`에 있으며, 공개 문서에서는 개념만 설명하고 프롬프트 원문은 옮기지 않습니다.
 {% endhint %}
 
 <table data-view="cards">
@@ -41,7 +41,7 @@ Unity 개발에서 반복되는 유틸리티, Inspector Attribute, 에디터 도
       <td><a href="playbooks/sync-from-source.md">sync-from-source.md</a></td>
     </tr>
     <tr>
-      <td><strong>Cursor 스킬</strong></td>
+      <td><strong>에이전트 스킬</strong></td>
       <td>커밋·최신화·녹화·Agent Editor 등 워크플로</td>
       <td><a href="learn/cursor-skills.md">cursor-skills.md</a></td>
     </tr>
@@ -52,7 +52,7 @@ Unity 개발에서 반복되는 유틸리티, Inspector Attribute, 에디터 도
 
 - Unity 프로젝트에 **CyKimExtension**을 넣고 싶은 개발자
 - Inspector·프리팹·단축키 등 **에디터 편의**를 빠르게 쓰고 싶은 사람
-- Cursor Agent와 함께 쓰는 **워크플로 개념**(원문 프롬프트가 아님)이 필요한 사람
+- AI 에이전트(Claude Code)와 함께 쓰는 **워크플로 개념**(원문 프롬프트가 아님)이 필요한 사람
 
 ## 범위
 
@@ -60,4 +60,4 @@ Unity 개발에서 반복되는 유틸리티, Inspector Attribute, 에디터 도
 |------|------|
 | 런타임 유틸, Attribute, 직렬화 구조체 | 특정 게임의 매니저·팝업·도메인 로직 |
 | `Tools/` 에디터 창·단축키 | Unity CLI `-batchmode` 자동화 |
-| Agent 도구 **작성 패턴** 안내 | `.cursor` 에이전트 지시문 원문 공개 |
+| Agent 도구 **작성 패턴** 안내 | `.claude` 에이전트 지시문 원문 공개 |

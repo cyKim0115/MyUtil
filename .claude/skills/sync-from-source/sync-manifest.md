@@ -12,7 +12,7 @@ Paths come from repo-root `.env` (see `.env.example`). Do not put absolute paths
 | Source scripts | `SYNC_SOURCE_ROOT` + `SYNC_SOURCE_SCRIPTS_REL` |
 | Dest scripts | `Assets/CyKimExtension/` (this repo) |
 | Source agent config (룰·스킬 정본) | `SYNC_SOURCE_ROOT` + `SYNC_SOURCE_AGENT_REL` (기본 `.claude`) |
-| Dest cursor | `.cursor/` (this repo) |
+| Dest agent config | `.claude/` (this repo) |
 
 Note: 소스의 룰·스킬 정본은 2026-10-01부터 `.claude/`다. 소스의 `.cursor/rules|skills`는 그 사본을 생성한 것이니 비교 기준으로 쓰지 않는다. 소스는 2026-09-18부터 `.claude/`·`.cursor/`·`CLAUDE.md`를 git에서 제외하므로 git 이력이 아니라 **디스크 파일**과 비교한다.
 
@@ -120,23 +120,23 @@ Note: If `SerializableDictionaryDrawer` lives outside the util Editor folder, us
 
 - 소스 `Editor/Tuning/**`: 탭·프리셋·자동 저장·Undo·Play 중 즉시 반영되는 값 편집창 추상 틀(약 1.3천 줄). 게임 타입 참조는 없다. 2026-10-22에 생겼고 쓰는 곳이 하나뿐이라 쓰임이 더 쌓이면 가져온다(예제 탭·프리셋 SO 문서화 필요).
 
-## Cursor rules
+## Agent rules
 
 ### Portable (compare; strip source-project-specific examples)
 
-소스 룰은 `.claude/rules/<이름>.md`(정본)이고, 이 저장소 룰은 `.cursor/rules/<이름>.mdc`다. 본문만 비교하고 이 저장소의 frontmatter(`description`·`globs`·`alwaysApply`)는 유지한다.
+소스 룰은 `.claude/rules/<이름>.md`(정본)이고, 이 저장소 룰은 `.claude/rules/<이름>.md`다. 본문만 비교하고 이 저장소의 frontmatter(`paths`)는 유지한다.
 
 | Source rule | Dest rule | Notes |
 |-------------|-----------|-------|
-| `.claude/rules/unity-assets.md` | `unity-assets.mdc` | Drop toon/Blender material sections |
-| `.claude/rules/unity-editor-agent-workflow.md` | `unity-editor-agent-workflow.mdc` | Drop spreadsheet-only rows. 「에디터 자동화 함정」 절은 이 저장소에서 더한 것이라 유지 |
-| `.claude/rules/unity-agent-editor-tools.md` | `unity-agent-editor-tools.mdc` | Use generic examples. 「MCP 함정」 절은 유지 |
-| `.claude/rules/unity-csharp-conventions.md` | `unity-csharp-conventions.mdc` | Globs → `Assets/CyKimExtension/**/*.cs`; drop game Manager singletons |
-| `git-workflow` 팩 `cursor/rules/korean-git-commit.mdc` | `korean-git-commit.mdc` | 정본은 소스가 아니라 팩이다(소스의 `.cursor/git-workflow/` 사본은 낡을 수 있다). Keep this repo’s area labels (`유틸`, `에디터`, …) |
+| `.claude/rules/unity-assets.md` | `unity-assets.md` | Drop toon/Blender material sections |
+| `.claude/rules/unity-editor-agent-workflow.md` | `unity-editor-agent-workflow.md` | Drop spreadsheet-only rows. 「에디터 자동화 함정」 절은 이 저장소에서 더한 것이라 유지 |
+| `.claude/rules/unity-agent-editor-tools.md` | `unity-agent-editor-tools.md` | 작성 규칙 일반은 전역 `unity-agent-editor-tools` 룰이 맡는다. 이 저장소 규약·도구 표·「MCP 함정」 절만 유지 |
+| `.claude/rules/unity-csharp-conventions.md` | `unity-csharp-conventions.md` | `paths` → `Assets/CyKimExtension/**/*.cs`; drop game Manager singletons |
 
 ### This-repo only (never overwrite from source)
 
-- `myutil-overview.mdc`
+- `myutil-overview.md`
+- `korean-git-commit-myutil.md` — 이 저장소 영역 라벨·예시만. 커밋 형식 정본은 전역 `korean-git-commit` 룰
 
 ### Skip (domain)
 
@@ -144,25 +144,25 @@ Note: If `SerializableDictionaryDrawer` lives outside the util Editor folder, us
 - production-building / user-data / project-overview / ui-system game rules
 - player-prefs-system, ui-exception-handling (popup/UIManager coupled)
 - All Blender-related rules
+- `korean-git-commit`, `git-commit-on-finish` — 전역 룰이 정본이라 가져오지 않는다
 
-## Cursor skills
+## Agent skills
 
 ### Portable
 
-소스 스킬은 `.claude/skills/project-workflows/<이름>/`(정본)이다.
+소스 스킬은 `.claude/skills/project-workflows/<이름>/`(정본)이다. 이 저장소 스킬은 중첩 없이 `.claude/skills/<이름>/`에 둔다.
 
 | Source | Dest | Notes |
 |--------|------|-------|
-| `project-workflows/agent-editor-tools/` | same | Generic examples only |
-| `project-workflows/editor-tool-doc-writing/` | same | If present and general |
-| `git-workflow` 팩 `skills/project-workflows/korean-git-commit/` | same | 정본은 팩. Keep this repo’s labels/examples |
-| `project-workflows/unity-recorder/` | same | Path → `AgentUnityRecorder`; drop game ForceEnter / map-pan examples. `CaptureStill` 절은 MyUtil 단독이라 유지 |
-| `project-workflows/particle-effect-controller/` | same | MyUtil 우선. 소스에 없으면 유지만 하고 삭제하지 않음 |
+| `project-workflows/agent-editor-tools/` | `agent-editor-tools/` | Generic examples only |
+| `project-workflows/editor-tool-doc-writing/` | `editor-tool-doc-writing/` | If present and general |
+| `project-workflows/unity-recorder/` | `unity-recorder/` | Path → `AgentUnityRecorder`; drop game ForceEnter / map-pan examples. `CaptureStill` 절은 MyUtil 단독이라 유지 |
+| `project-workflows/particle-effect-controller/` | `particle-effect-controller/` | MyUtil 우선. 소스에 없으면 유지만 하고 삭제하지 않음 |
 
 ### This-repo only
 
-- `project-workflows/sync-from-source/` (this skill)
-- `project-workflows/SKILL.md` index — update routing when adding skills; do not copy source index wholesale
+- `sync-from-source/` (this skill)
+- 스킬 라우팅은 루트 `CLAUDE.md`의 스킬 표 — 스킬을 더하면 표를 갱신한다. 소스의 `project-workflows/SKILL.md` 인덱스는 가져오지 않는다
 
 ### Skip
 
@@ -172,7 +172,7 @@ Note: If `SerializableDictionaryDrawer` lives outside the util Editor folder, us
 - 웹훅 보고 스킬 일체 — 2026-09-08에 전역 스킬 `webhook-report`로 이관됨. 소스에 남아 있어도 동기화하지 않는다
 - `project-workflows/agent-playtest/`, `project-workflows/editor-playtest/` — game bootstrap / domain scenarios (B/C)
 - Source `Cheat/AgentPlaytest/**`, `Editor/Agent/Playtest/**` — playtest orchestration stays in host games
-- `project-workflows/grouped-git-commit/`, `git-commit-on-finish` rule — maintained outside this util library
+- `korean-git-commit`, `grouped-git-commit` 스킬, `git-commit-on-finish` rule — 전역(agent-bootstrap)에서 관리
 - Full personal `unity-skills` tree (do not vendor)
 
 ## Include heuristics (new util / rule / skill)
