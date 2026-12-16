@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 
 namespace Util
 {
@@ -68,7 +69,26 @@ namespace Util
             return number < 1000 ? number.ToString("0.##") : FormatWithUnits(number);
         }
 
+        /// <summary>
+        /// 큰 수를 a·b·c 단위(1.5a)로 줄여 보일지. 꺼져 있으면 쉼표 자리수(1,500)로 보인다.
+        /// 기본은 쉼표 표기다. 단위 표기가 필요하면 시작할 때 true로 켠다.
+        /// </summary>
+        public static bool UseUnitSuffix { get; set; }
+
+        /// <summary>재화·수량 표시. <see cref="UseUnitSuffix"/>에 따라 쉼표 자리수 또는 a·b·c 단위로 보인다.</summary>
         public static string FormatWithUnits(this double number)
+        {
+            return UseUnitSuffix ? FormatWithUnitSuffix(number) : FormatWithComma(number);
+        }
+
+        /// <summary>정수 쉼표 자리수(1,500). 소수는 반올림한다. 기기 언어와 상관없이 쉼표로 묶는다.</summary>
+        public static string FormatWithComma(this double number)
+        {
+            return number.ToString("#,0", CultureInfo.InvariantCulture);
+        }
+
+        /// <summary>a·b·c 단위 표기. 1000 미만은 정수, 이상은 앞 세 자리 + 단위(1.5a, 25.6b).</summary>
+        public static string FormatWithUnitSuffix(this double number)
         {
             if (number < 1000)
                 return number.ToString("0");
