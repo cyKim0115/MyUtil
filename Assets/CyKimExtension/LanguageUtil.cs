@@ -31,7 +31,14 @@ namespace Util
                 return systemLang;
             }
 
-            return Enum.Parse<SystemLanguage>(languageCode);
+            // 저장값이 깨졌으면 던지지 않고 영어로 바꿔 저장한다.
+            if (!Enum.TryParse(languageCode, out SystemLanguage saved) || saved == SystemLanguage.Unknown)
+            {
+                saved = SystemLanguage.English;
+                languageCode = saved.ToString();
+            }
+
+            return saved;
         }
 
         public static void SetLanguageCode(SystemLanguage language)
