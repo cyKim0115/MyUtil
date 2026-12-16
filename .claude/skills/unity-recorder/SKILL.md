@@ -33,6 +33,7 @@ Play Mode에서 Game View(또는 태그 카메라)를 MP4 / PNG 시퀀스로 녹
 | 코덱 | MP4 (High). 웹훅 전송 시 Medium 권장 |
 | 소스 | Game View (UI 포함) |
 | 길이 | `durationSeconds` (≤0이면 수동, `Stop` 필요) |
+| 재생 모드 | `variableFrameRate: false`(Constant). `true`면 Variable(`frameRate`가 최대 FPS)이라 실제 프레임 시간(히치 포함)이 영상에 남는다. 끊김을 보여 줘야 할 때 쓴다 |
 
 ## faststart 리먹스 (자동)
 
@@ -52,7 +53,7 @@ Unity Recorder는 `moov`(재생 길이·프레임 인덱스)를 파일 **맨 끝
 
 ## Prerequisites
 
-1. Unity Editor 연결 (MCP / Unity Skills).
+1. Unity Editor 연결 (MCP). 에디터가 없으면 그 환경의 방식으로 먼저 잡는다.
 2. **Play Mode** 진입 — Game View 녹화 전제. `manage_editor(action: "play")`.
 3. `com.unity.recorder` 패키지 설치.
 4. (선택) `ffmpeg`가 PATH에 있으면 종료 후 faststart 리먹스가 자동 실행된다.

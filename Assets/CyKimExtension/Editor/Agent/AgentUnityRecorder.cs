@@ -68,6 +68,8 @@ public static class AgentUnityRecorder
     /// Start MP4 recording. durationSeconds &lt;= 0 means manual (call Stop).
     /// cameraTag null = Game View; otherwise tagged camera (CaptureUI on).
     /// quality: Low / Medium / High (default High). Use Medium for webhook-friendly size.
+    /// variableFrameRate: true면 Recorder 재생 모드 Variable(frameRate = 최대 FPS). 게임 시간을 고정 간격으로 묶지 않아
+    /// 실제 프레임 시간(히치 포함)이 영상 타임스탬프에 남는다. 기본 false(Constant, 기존 동작).
     /// </summary>
     public static string StartMovie(
         float durationSeconds = 10f,
@@ -77,7 +79,8 @@ public static class AgentUnityRecorder
         string fileName = null,
         bool captureAudio = false,
         string cameraTag = null,
-        string quality = "High")
+        string quality = "High",
+        bool variableFrameRate = false)
     {
         if (!EditorApplication.isPlaying)
             return "error=not_in_play_mode (enter Play Mode before recording Game View)";
@@ -106,6 +109,7 @@ public static class AgentUnityRecorder
         movie.ImageInputSettings = CreateImageInput(width, height, cameraTag);
 
         controllerSettings.AddRecorderSettings(movie);
+        controllerSettings.FrameRatePlayback = variableFrameRate ? FrameRatePlayback.Variable : FrameRatePlayback.Constant;
         controllerSettings.FrameRate = frameRate;
         controllerSettings.CapFrameRate = true;
         controllerSettings.ExitPlayMode = false;
