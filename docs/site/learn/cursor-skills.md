@@ -1,14 +1,16 @@
 ---
-description: MyUtil에 포함된 에이전트(Claude Code) 스킬·규칙 카탈로그
+description: MyUtil에 포함된 에이전트(Claude Code·Codex) 스킬·규칙 카탈로그
 icon: wand-magic-sparkles
 ---
 
 # 에이전트 스킬 · 규칙
 
-이 저장소의 `.claude/`에는 Claude Code 에이전트가 따르는 **프로젝트 워크플로 스킬**과 **항상 적용 규칙**이 있습니다. 공개 문서에서는 무엇을 언제 쓰는지 설명하고, 에이전트 지시문 원문은 옮기지 않습니다.
+이 저장소의 `.claude/`에는 에이전트가 따르는 **프로젝트 워크플로 스킬**과 **항상 적용 규칙**이 있습니다. Claude Code는 이 폴더를 자동으로 읽고, Codex는 해당 작업 때 필요한 파일을 직접 엽니다. 공개 문서에서는 무엇을 언제 쓰는지 설명하고, 에이전트 지시문 원문은 옮기지 않습니다.
 
 {% hint style="info" %}
 스킬 원문 경로: `.claude/skills/` · 규칙: `.claude/rules/`
+
+이 페이지 주소(`cursor-skills`)는 예전 이름 그대로 둡니다. 링크가 깨지지 않게 하려는 것이고, 내용은 지금 구조를 따릅니다.
 {% endhint %}
 
 ## 스킬 한눈에
@@ -54,6 +56,7 @@ Agent가 **가끔** 돌리는 Editor 일회성 도구의 작성·호출 패턴�
 - `public static` 진입점
 - MenuItem validate `false` → 사용자 `Tools` 메뉴 비활성
 - 호출: Unity MCP `execute_code` + `TypeName.MethodName()`
+- 셋업은 두 번 돌려도 늘지 않게(멱등) 만들고, 복사해 온 잔여물을 셋업이 정리합니다.
 
 사람용 플레이북: [Agent 전용 Editor 도구](../playbooks/agent-editor-tools.md)
 
@@ -73,6 +76,7 @@ Agent가 **가끔** 돌리는 Editor 일회성 도구의 작성·호출 패턴�
 Play Mode Game View를 MP4 / PNG 시퀀스로 녹화하고, 스크린샷 1장은 `CaptureStill`로 목표 해상도 그대로 찍습니다 (`AgentUnityRecorder`, `Recordings/`).
 
 - 짧은 클립(대략 15초 이하)은 60fps로 찍습니다. 헬퍼 기본값은 30입니다.
+- 끊김(히치)을 그대로 보여 줘야 하면 `variableFrameRate: true`로 찍습니다.
 - `ScreenCapture`는 Game View 창 크기 그대로라 작은 창에서는 잘립니다. 해상도 증거는 `CaptureStill`로 남깁니다.
 
 ### particle-effect-controller
@@ -97,7 +101,7 @@ Play Mode Game View를 MP4 / PNG 시퀀스로 녹화하고, 스크린샷 1장은
 |-----------|------|
 | `myutil-overview.md` | 라이브러리 범위·작업 원칙 |
 | `unity-assets.md` | `.meta` 생성·수정·삭제 금지 |
-| `unity-editor-agent-workflow.md` | CLI `-batchmode` 금지, MCP/Skills 사용, 에디터 자동화 함정 |
+| `unity-editor-agent-workflow.md` | CLI `-batchmode` 금지, 에디터는 그 환경의 방식으로 잡고 MCP로 다룸, 에디터 자동화 함정 |
 | `unity-agent-editor-tools.md` | Agent 전용 MenuItem 비활성 패턴, MCP 함정 |
 | `korean-git-commit-myutil.md` | 한국어 커밋 영역 라벨·예시 (형식은 전역 룰) |
 | `unity-csharp-conventions.md` | C# 코딩·성능 컨벤션 (`Assets/CyKimExtension/**/*.cs`를 다룰 때만) |
@@ -113,7 +117,7 @@ flowchart TB
     S2[sync-from-source]
     S3[recorder / agent-editor / editor-doc]
   end
-  always --> Agent[Claude Code]
+  always --> Agent[Claude Code · Codex]
   ondemand --> Agent
 ```
 

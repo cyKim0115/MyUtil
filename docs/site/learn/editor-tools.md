@@ -19,6 +19,8 @@ icon: wrench
 | `Tools/Data/Data Path Open` | `persistentDataPath` 탐색기 열기 |
 | `Tools/Animation/Clip Path Remap` | 하이어라키 이름을 바꾼 뒤 여러 AnimationClip의 바인딩 경로를 한 번에 치환 (서브모듈 `Editor/Animation`, 상세는 서브모듈 README) |
 | **F12** (Inspector Component Shortcut) | TMP면 텍스트 포커스, Image면 Source Image 선택 |
+| Hierarchy 우클릭 `Prefab/Better Replace...` · `Tools/Prefab/Better Replace Window` | 프리팹을 바꾸면서 위치·회전·스케일(RectTransform이면 앵커·크기까지)을 그대로 지켜요. 상시 창은 도킹해 두고 반복 교체할 때 써요 |
+| **Alt+Shift+C / V** (World Position Clipboard) | 월드 위치 복사·선택한 오브젝트들에 붙여넣기 |
 
 ## 자동으로 도는 에디터 가드
 
@@ -82,7 +84,7 @@ AgentUnityRecorder.GetStatus();
 AgentUnityRecorder.CaptureStill("title_check");      // 1080×1920 → Recordings/title_check.png
 ```
 
-`CaptureStill`은 Game View 창 크기와 무관하게 지정 해상도로 찍습니다. `ScreenCapture`는 창 크기 그대로라 작은 창에서 잘립니다. 파일은 렌더 뒤에 쓰이니 다음 호출에서 `GetStatus()`로 확인합니다.
+끊김을 그대로 남기려면 `variableFrameRate: true`로 찍습니다. `CaptureStill`은 Game View 창 크기와 무관하게 지정 해상도로 찍습니다. `ScreenCapture`는 창 크기 그대로라 작은 창에서 잘립니다. 파일은 렌더 뒤에 쓰이니 다음 호출에서 `GetStatus()`로 확인합니다.
 
 스킬: `unity-recorder`
 
@@ -92,4 +94,4 @@ UnityMCP 포트는 에디터 재시작·도메인 리로드마다 바뀝니다. 
 
 ## Editor 자동화 주의
 
-열린 Unity Editor + Unity Skills / MCP로 메뉴·코드를 실행합니다. **같은 프로젝트에 `Unity.exe -batchmode`를 돌리지 마세요** — `Library/` 잠금·임포트 꼬임의 원인입니다.
+열린 Unity Editor에 MCP로 붙어 메뉴·코드를 실행합니다. 에디터가 필요하면 쓰는 환경의 방식(예: 슬롯 런처)으로 엽니다. **같은 프로젝트에 `Unity.exe -batchmode`를 돌리지 마세요** — `Library/` 잠금·임포트 꼬임의 원인입니다.

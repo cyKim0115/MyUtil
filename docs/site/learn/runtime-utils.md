@@ -33,7 +33,11 @@ parent.GetTransformIncludeAllChild(ref allChildren);
 숫자 단위 포맷, 시간 포맷, 확률 시뮬레이션입니다.
 
 ```csharp
-string text = 1500f.FormatWithUnits(); // "1.5a"
+string text = 1500f.FormatWithUnits(); // "1,500" (기본 쉼표)
+Util.UseUnitSuffix = true;              // 켜면 a·b·c 단위
+string unit = 1500f.FormatWithUnits(); // "1.5a"
+string comma = 1500.0.FormatWithComma();       // 늘 "1,500"
+string suffix = 1500.0.FormatWithUnitSuffix(); // 늘 "1.5a"
 string rate = 8.6421.FormatDecimalWithUnits(); // "8.64" (1000 이상은 FormatWithUnits)
 double value = "1.5a".GetUnitValue();
 string time = 3661L.FormatTime(); // "1h 1m"
@@ -84,6 +88,15 @@ UguiFactory.CreateButton("시작", column.transform, Color.gray, Color.white, 36
 
 개발 빌드에서 1초마다 FPS·CPU/GPU 시간·드로우콜·메모리·프레임 시간 분포를 `[PerfStats]` 한 줄 로그로 남깁니다(Android는 logcat). Scripting Define Symbols에 `CYKIM_PERF_STATS`를 넣은 개발 빌드에서만 컴파일되고 스스로 만들어집니다. GPU·스레드 시간은 Player Settings의 Frame Timing Stats를 켜야 0이 아닙니다.
 
+## FrameBudget
+
+반복 처리를 여러 프레임에 나눠 돌리는 UniTask 도우미예요. 한 프레임에 쓴 시간이 임계(기본 0.03초)를 넘으면 다음 프레임까지 쉬었다가 이어 갑니다.
+
+```csharp
+var budget = new FrameBudget();
+foreach (var item in items) { Process(item); await budget.WaitIfOver(token); }
+```
+
 ## LanguageUtil
 
-PlayerPrefs 기반 언어 코드를 저장·로드합니다. 로컬라이제이션 전체 시스템이 아니라 **코드 키 유지용** 헬퍼입니다.
+PlayerPrefs 기반 언어 코드를 저장·로드합니다. 저장값이 깨져 있으면 예외 없이 영어로 바꿔 저장해요. 로컬라이제이션 전체 시스템이 아니라 **코드 키 유지용** 헬퍼입니다.

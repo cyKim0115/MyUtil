@@ -35,7 +35,11 @@ string platform = PlatformUtil.GetPlatformType(); // Editor / iOS / Android
 숫자 단위 포맷, 시간 포맷, 확률 시뮬레이션을 제공합니다.
 
 ```csharp
-string text = 1500f.FormatWithUnits(); // "1.5a"
+string text = 1500f.FormatWithUnits(); // "1,500" (기본 쉼표)
+Util.UseUnitSuffix = true;              // 켜면 a·b·c 단위
+string unit = 1500f.FormatWithUnits(); // "1.5a"
+string comma = 1500.0.FormatWithComma();       // 늘 "1,500"
+string suffix = 1500.0.FormatWithUnitSuffix(); // 늘 "1.5a"
 string rate = 8.6421.FormatDecimalWithUnits(); // "8.64" (1000 이상은 FormatWithUnits)
 double value = "1.5a".GetUnitValue();
 string time = 3661L.FormatTime(); // "1h 1m"
@@ -43,7 +47,7 @@ bool hit = 30f.ProbabilitySimulate_Percent();
 ```
 
 #### LanguageUtil
-PlayerPrefs 기반 언어 코드를 저장/로드합니다.
+PlayerPrefs 기반 언어 코드를 저장/로드합니다. 저장값이 깨져 있으면 예외 없이 영어로 바꿔 저장해요.
 
 #### GameStateUtil
 플레이 모드 종료/앱 종료 중 안전 접근 여부를 확인합니다.
@@ -77,6 +81,14 @@ UguiFactory.CreateButton("시작", column.transform, Color.gray, Color.white, 36
 
 #### PerfStatsLogger
 개발 빌드에서 1초마다 FPS·CPU/GPU 시간·드로우콜·메모리·프레임 시간 분포를 `[PerfStats]` 한 줄 로그(Android는 logcat)로 남깁니다. Scripting Define Symbols에 `CYKIM_PERF_STATS`를 넣은 개발 빌드에서만 컴파일되고 스스로 만들어집니다. GPU·스레드 시간은 Player Settings의 Frame Timing Stats를 켜야 0이 아닙니다.
+
+#### FrameBudget
+반복 처리를 여러 프레임에 나눠 돌리는 UniTask 도우미예요. 한 프레임에 쓴 시간이 임계(기본 0.03초)를 넘으면 다음 프레임까지 쉬었다가 이어 갑니다.
+
+```csharp
+var budget = new FrameBudget();
+foreach (var item in items) { Process(item); await budget.WaitIfOver(token); }
+```
 
 #### ProgressBarUtil / ScrollRectUtil
 Image fillAmount / ScrollRect 정규화 위치 애니메이션 (LitMotion + UniTask).
@@ -114,6 +126,8 @@ Inspector에서 필드를 읽기 전용으로 만듭니다.
 | Tools/Data/Data Path Open | persistentDataPath 탐색기 열기 |
 | Tools/Animation/Clip Path Remap | 하이어라키 이름을 바꾼 뒤 여러 AnimationClip의 바인딩 경로를 한 번에 치환 (서브모듈 `Editor/Animation`, 상세는 [서브모듈 README](Assets/CyKimExtension/Editor/Animation/README.md)) |
 | **F12** (Inspector Component Shortcut) | 선택 객체가 TMP면 텍스트 입력 포커스, Image면 Source Image 선택 창 |
+| Hierarchy 우클릭 Prefab/Better Replace... · Tools/Prefab/Better Replace Window | 기본 Prefab Replace처럼 바꾸되 위치·회전·스케일(RectTransform이면 앵커·크기까지)을 원래 값으로 지켜요. 우클릭 창은 교체하면 닫히고, 상시 창은 도킹해 두고 여러 번 바꿀 때 써요 (Unity 6 새 Hierarchy API 사용) |
+| **Alt+Shift+C / V** (World Position Clipboard) | 활성 오브젝트의 월드 위치를 복사하고, 선택한 오브젝트들을 그 위치로 옮겨요. `GameObject/월드 위치`·Transform 우클릭 메뉴에도 있어요 |
 | (자동) `EditorPlayModeRunInBackground` | 에디터 Play 중에는 `Application.runInBackground`를 켜서 포커스가 없어도 시뮬레이션이 돈다. 에디터에서는 이 값이 Player Settings와 같은 칸이라 Edit 복귀 때 원래 값으로 되돌린다 |
 | (자동) `MaterialKeywordRepair` | 셰이더 재임포트 중 키워드가 빠진 채 남은 머티리얼(알파 클립 둘레가 검게 나옴 등)을 셰이더 임포트 뒤·Play 직전에 디스크에서 다시 불러온다. 파일은 안 바뀐다. 수동: `MaterialKeywordRepair.Repair()` |
 | (자동) `RendererFeatureActiveStateGuard` | Play 중 `SetActive`로 꺼진 URP 렌더러 피처를 Edit 복귀·빌드 직전에 디스크 값으로 되돌린다. 꺼진 채 빌드되는 사고를 막는다(Force Text 직렬화 전제). 수동: `RendererFeatureActiveStateGuard.RestoreFromDisk()` |
@@ -193,6 +207,7 @@ AgentUnityRecorder.CaptureStill("title_check"); // 1080×1920 정지컷 → Reco
 - Agent 전용(메뉴 비활성). 호출: MCP `execute_code`
 - `CaptureStill`은 Game View 창 크기와 무관하게 지정 해상도로 한 장을 찍는다. `ScreenCapture`는 창 크기 그대로라 작은 창에서 잘린다. 파일은 렌더 뒤 쓰이니 다음 호출에서 `GetStatus()`로 확인한다
 - 짧은 클립(대략 15초 이하)은 `frameRate: 60f`로 찍는다(헬퍼 기본값 30)
+- `variableFrameRate: true`면 Recorder 재생 모드가 Variable이라 실제 프레임 시간(히치 포함)이 영상에 남는다
 - 기본값과 다른 해상도로 녹화하면 종료 시 Game View 사이즈를 자동 원복한다
 - MP4 종료 시 `ffmpeg -c copy -movflags +faststart` 무손실 리먹스를 자동 실행해 웹 플레이어에서 길이가 0:00으로 보이는 문제를 막는다 (ffmpeg가 PATH에 없으면 경고만 남기고 원본 유지)
 - 워크플로 스킬: `unity-recorder`
