@@ -2,8 +2,8 @@
 
 ## 전제
 
-- 사용자는 항상 **Unity Editor를 열어둔 채** 작업한다.
-- 에디터 자동화의 기본 경로는 **Unity Skills** 또는 **Unity MCP**다.
+- Unity Editor가 필요하면 그 환경의 방식(예: 슬롯 런처, 사용자가 연 에디터)으로 잡는다. 에디터가 이미 열려 있다고 가정하지 않는다.
+- 에디터 자동화의 기본 경로는 **Unity MCP**(또는 그 환경에 설치된 에디터 자동화 도구)다.
 
 ## 금지: Unity CLI batchmode
 
@@ -13,7 +13,7 @@
 - `-executeMethod`, `-quit`, `-nographics` 조합
 - 열린 Editor와 같은 프로젝트를 임시 복사본으로 돌려 batchmode 우회 시도
 
-이유: `Library/`, `Temp/`, `.meta` 잠금·경합, import 꼬임, 생성물 유실. batchmode 자체가 나쁜 것이 아니라 Editor가 상시 열려 있어서 생긴 금지다.
+이유: `Library/`, `Temp/`, `.meta` 잠금·경합, import 꼬임, 생성물 유실. batchmode 자체가 나쁜 것이 아니라 같은 프로젝트를 Editor가 열고 있을 수 있어서 생긴 금지다. 그 환경에 Editor와 겹치지 않게 막아 주는 빌드 스크립트가 따로 있으면 그쪽 규칙을 따른다.
 
 batchmode가 유일한 수단처럼 보이면 **사용자에게 Editor에서 메뉴 실행을 요청**한다.
 
@@ -21,9 +21,9 @@ batchmode가 유일한 수단처럼 보이면 **사용자에게 Editor에서 메
 
 | 목적 | 방법 |
 |---|---|
-| 사용자용 활성 Editor 메뉴 실행 | Unity Skills / MCP `execute_menu_item` (`menuPath="Tools/..."`) |
+| 사용자용 활성 Editor 메뉴 실행 | MCP `execute_menu_item` (`menuPath="Tools/..."`) |
 | Agent 전용·일회성 셋업/최적화 | `public static` 메서드를 MCP `execute_code`로 직접 호출 |
-| 컴파일·콘솔 확인 | Unity Skills / MCP console·debug 도구 |
+| 컴파일·콘솔 확인 | MCP console·debug 도구 |
 | 리플렉션 호출·스크린샷·프로파일러 | 해당 기능을 가진 Unity MCP 서버 (예: ai-game-developer) |
 | 짧은 명령·식 평가 | Unity CLI `unity command`, `unity eval` (localhost로 실행 중 Editor에 붙는다. batchmode가 아니다) |
 
@@ -55,7 +55,7 @@ Editor가 열려 있는 그 프로젝트가 아닌 별도 Unity 프로젝트는 
 - **Agent가 가끔 쓰는 일회성/재생성 도구**: MenuItem validate가 `false`를 반환해 **메뉴 비활성**. 호출은 `execute_code` + `Type.Method()`.
 - 상세: `.claude/rules/unity-agent-editor-tools.md`, 스킬 `agent-editor-tools`.
 
-## Unity Skills `*_batch` 와의 구분
+## 에디터 자동화 도구의 `*_batch` 와의 구분
 
 - `component_add_batch`, REST `/skills/batch` 등은 **API 배치 호출**이며 CLI batchmode와 무관하다.
 - 이 규칙이 금지하는 것은 **Unity 프로세스 `-batchmode` CLI 실행**뿐이다.
