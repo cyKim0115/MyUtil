@@ -53,6 +53,11 @@ Map: relative to source util root → relative to `CyKimExtension`.
 | `Editor/AgentEditorDialogGuard.cs` | `Editor/AgentEditorDialogGuard.cs` |
 | `Editor/AgentSceneDirtyBeacon.cs` | `Editor/AgentSceneDirtyBeacon.cs` |
 | `PerfStatsLogger.cs` | `PerfStatsLogger.cs` |
+| `FrameBudget.cs` | `FrameBudget.cs` |
+| `Editor/BetterReplace/*.cs` (7개) | `Editor/BetterReplace/*.cs` |
+| `Editor/WorldPositionClipboard.cs` | `Editor/WorldPositionClipboard.cs` |
+
+Note: `Editor/WorldPositionClipboard.cs`의 단축키 ID와 주석은 `CyKimExtension/…`로 바꿔 둔다(정책 3). `Editor/BetterReplace/`는 Unity 6의 새 Hierarchy API(`Unity.Hierarchy.Editor.HierarchyWindow.PopulateContextMenu`)를 쓴다. 소스의 Unity 버전이 이 저장소보다 높으면 에디터에서 컴파일을 확인한다.
 
 ### Extra tracked (relative to `SYNC_SOURCE_ROOT`, not util scripts root)
 
@@ -73,6 +78,7 @@ Map: relative to source util root → relative to `CyKimExtension`.
 | `Editor/EditorPlayModeRunInBackground.cs` | Play 전 값을 SessionState에 적어 두고 Edit 복귀 때 되돌린다. 에디터에서 `Application.runInBackground`는 Player Settings와 같은 칸이라, 켠 채 두면 `ProjectSettings.asset`에 저장된다 |
 | `Editor/Agent/AgentUnityRecorder.cs` | `CaptureStill`(지정 해상도 정지컷)을 추가했고, `StartImageSequence`의 `OutputFile`에 `<Frame>` 와일드카드를 붙였다. 없으면 모든 프레임이 한 파일에 덮어써진다 |
 | `UILayoutUtil.cs` | `SetPreferredHeight` 추가(가산) |
+| `LanguageUtil.cs` | 저장값이 깨졌으면 `Enum.TryParse`로 받아 영어로 바꿔 저장한다(소스의 방어를 프로젝트 의존 없이 옮김) |
 | `Editor/FixResolutionScale.cs` | Game View가 없으면 로그 없이 반환한다(소스는 `LogError`를 주석 처리). 동작은 같다 |
 
 ### MyUtil 단독 (소스에서 가져오지 않음)
@@ -105,7 +111,7 @@ Note: If `SerializableDictionaryDrawer` lives outside the util Editor folder, us
 - `Editor/IslandBlockPlacementWindow.cs`
 - `Editor/VoxelFloor*.cs`
 - `Editor/PrefabEditEnvironmentSetup.cs` (project scene paths)
-- `Editor/OneMobilePopFontAtlasSetup.cs` (project font path)
+- `Editor/OneMobilePopFontAtlasSetup.cs`, `Editor/FontAtlasSetup.cs` (project font path·문자 집합)
 - `Editor/AnimationClipPathRemapper.cs`, `Editor/AnimationClipPathRemapEditorWindow.cs` (소스 사본. MyUtil은 서브모듈 `Editor/Animation/`을 단일 소스로 쓴다)
 - `Editor/Agent/DiscordFeedbackSender.cs` (source-only Discord 하위 호환 래퍼; MyUtil은 `WebhookFeedback`만 유지)
 - `Editor/AddressableUnusedEntrySweeper.cs` (소스 테이블 캐시·스크립트 경로와 문자열 주소 규칙에 묶임. 일반화하려면 경로·토큰 수집을 설정으로 빼야 함)
@@ -114,10 +120,15 @@ Note: If `SerializableDictionaryDrawer` lives outside the util Editor folder, us
 - 소스 `Editor/UIInspectionCatalog.cs`, `Editor/UIInspectionWindow.cs` (팝업 베이스·테이블·유저 데이터 캐시에 묶임)
 - 소스 `Editor/Sound/**` (사운드 ID·사운드 루트·Addressables 등록 규칙에 묶임)
 - 소스 `Editor/AiGameDeveloperMcpSafeDefault.cs`, `Editor/Agent/AgentReleaseBuildIsolation*.cs` (ai-game-developer 패키지 전제. MyUtil에는 그 패키지가 없다)
+- `Editor/MMPRecorderWindow.cs` (소스의 설치 계측 매니저·Newtonsoft 결합)
+- 소스 util `Editor/`의 캐릭터·코스튬·목록 UI 셋업(`*CostumeColorVariantBaker`·`*CostumePrefabSetup`·`*CostumeTempPrefabSetup`·`*ListUISetup`·`*SkillCostumeUiFixSetup`·`*ListCellVariantSetup`·`*ListPopupDesignSetup`) (게임 프리팹·UI에 묶인 일회성 셋업)
+- 소스 `Editor/AgentAutoPopupGuardMenu.cs` (게임 플레이테스트 자동 팝업 억제 토글)
+- 소스 `Editor/AgentPvShotRecorder*.cs` (게임 룩 무대·PV FBX 녹화 파이프라인)
 - Anything under Blender / Island / Building / character-domain folders outside util
 
 ### 보류 후보 (다음 최신화 때 다시 본다)
 
+- 소스 `Editor/BuildVersionStamp.cs`: 빌드마다 `<기본 버전>.<커밋 수>`로 버전·Android 버전 코드를 매기고 빌드 뒤 되돌리는 빌드 전후 처리기. 게임 참조는 없지만 넣으면 이 라이브러리를 쓰는 모든 프로젝트의 빌드 버전이 바뀐다. 가져오려면 opt-in(정의 기호 등)으로 바꿔야 한다.
 - 소스 `Editor/Tuning/**`: 탭·프리셋·자동 저장·Undo·Play 중 즉시 반영되는 값 편집창 추상 틀(약 1.3천 줄). 게임 타입 참조는 없다. 2026-10-22에 생겼고 쓰는 곳이 하나뿐이라 쓰임이 더 쌓이면 가져온다(예제 탭·프리셋 SO 문서화 필요).
 
 ## Agent rules
@@ -200,4 +211,4 @@ Note: If `SerializableDictionaryDrawer` lives outside the util Editor folder, us
 
 ## Packages reference
 
-Documented in root `README.md`. Sync may need LitMotion, UniTask, Unity Recorder (`com.unity.recorder`); Cursor IDE / Unity MCP / NuGetForUnity / MemoryPack as docs unless scripts require them.
+Documented in root `README.md`. Sync may need LitMotion, UniTask (`FrameBudget`·`ProgressBarUtil` 등), Unity Recorder (`com.unity.recorder`); Cursor IDE / Unity MCP / NuGetForUnity / MemoryPack as docs unless scripts require them.

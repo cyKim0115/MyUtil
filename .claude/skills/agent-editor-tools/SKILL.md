@@ -54,6 +54,7 @@ MCP 호출이 전부 타임아웃이면 네이티브 모달이 메인 스레드�
 - 셋업은 멱등이다. 두 번 실행해도 오브젝트·이벤트가 늘지 않는다.
 - private `UnityEvent`는 리플렉션(`BindingFlags.NonPublic`) 대신 `SerializedObject`로 `m_PersistentCalls`를 쓴다. `GetComponent` 대신 `TryGetComponent`.
 - `*_setup_done` 같은 마커 파일을 만들지 않는다.
+- 이 기준은 새로 만드는 셋업 스크립트부터 적용한다. 이미 있는 셋업의 리플렉션은 그 파일을 다음에 고칠 때 바꾼다.
 
 ## 활성 MenuItem을 유지하는 경우
 
